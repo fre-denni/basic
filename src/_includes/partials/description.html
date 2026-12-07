@@ -1,0 +1,11 @@
+<script>
+  async function randomQuote() {
+    const response = await fetch("/_data/quotes.json");
+    const quotes = await response.json();
+    const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+    document.getElementById("quote").firstChild.nodeValue = randomQuote + ".";
+  }
+  randomQuote();
+</script>
+
+<span>Federico Denni is </span><span id="quote"> loading...</span>

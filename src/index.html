@@ -1,0 +1,9 @@
+---
+title: "Federico Denni"
+layout: "layouts/content.html"
+eleventyImport:
+  collections: ["alsoCollection"]
+---
+
+{% include "partials/description.html" %} {% for item in
+collections.alsoCollection %} {{item.content | safe }} {% endfor %}

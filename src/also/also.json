@@ -1,0 +1,5 @@
+{
+  "title": "{{page.fileSlug}}",
+  "tags": "also",
+  "permalink": false
+}
