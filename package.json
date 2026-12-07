@@ -6,7 +6,8 @@
   "scripts": {
     "build": "npx @11ty/eleventy",
     "start": "npx @11ty/eleventy --serve",
-    "production": "NODE_ENV=production npm run build"
+    "production": "NODE_ENV=production npm run build",
+    "build-ghpages": "NODE_ENV=production npm run build"
   },
   "author": "Federico Denni",
   "license": "ISC",
