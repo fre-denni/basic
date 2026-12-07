@@ -22,6 +22,7 @@ export default function (eleventyConfig) {
   eleventyConfig.setInputDirectory("src");
   eleventyConfig.setOutputDirectory("dist");
   eleventyConfig.addPassthroughCopy("src/css");
+  eleventyConfig.addPassthroughCopy({ "src/favicons": "/" });
   eleventyConfig.addPassthroughCopy("src/fonts/ABCAreal-Medium.woff2");
   eleventyConfig.addPassthroughCopy("src/js");
 
