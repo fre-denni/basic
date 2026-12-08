@@ -16,6 +16,23 @@ export default function (eleventyConfig) {
     md.renderer.rules.paragraph_close = function () {
       return "</span>";
     };
+
+    const defaultRender =
+      md.renderer.rules.link_open ||
+      function (tokens, idx, options, env, self) {
+        return self.renderToken(tokens, idx, options);
+      };
+
+    md.renderer.rules.link_open = function (tokens, idx, options, env, self) {
+      const href = tokens[idx].attrGet("href");
+      // Applica target="_blank" solo ai link esterni (che iniziano con http)
+      if (href && href.startsWith("http")) {
+        tokens[idx].attrSet("target", "_blank");
+        tokens[idx].attrSet("rel", "noopener noreferrer");
+      }
+      return defaultRender(tokens, idx, options, env, self);
+    };
+
     return md;
   });
 
